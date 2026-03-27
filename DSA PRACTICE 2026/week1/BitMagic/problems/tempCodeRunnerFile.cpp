@@ -1,0 +1,1 @@
+((n << 1) & iso_bits) | ((n >> 1) & iso_bits)
