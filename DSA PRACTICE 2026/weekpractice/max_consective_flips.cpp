@@ -1,66 +1,53 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-void naive(vector<bool> &arr, int n)
-{
-    int count1 = 0;
-    int count0 = 0;
-    for (int i = 1; i < n; i++)
-    {                             // to count no of grps of 1
-        if (arr[i] != arr[i - 1]) // grp has changed but to what we don't know
-        {
-            if (arr[i] == 1)
-            {
-                count1++; // grp has changed to 1
-            }
-            else
-            {
-                count0++; // grp has changed to 0
-            }
-        }
-    }
-    if (count1 >= count0)
-    {
-        cout << "flip 0: " << count0;
-    }
-    else
-    {
-        cout << "flip 1: " << count1;
-    }
-    
-}
-void countFlips(vector<bool> &arr, int n)
+int countFlips(vector<bool> &arr, int choose)
 {
     int count = 0;
-    int grpFlips = 0;
-    for (int i = 1; i < n; i++)
+    if (arr[0] == choose)
+        count++;
+    for (int i = 1; i < arr.size(); i++)
     {
         if (arr[i - 1] != arr[i])
         {
-            if (arr[i] != arr[0])
+            if (arr[i] == choose)
             {
                 count++;
             }
-            // else
-            // {
-            //     if (count > 0)
-            //     {
-            //         grpFlips++;
-            //     }
-            //     count = 0;
-            // }
         }
     }
-    cout << count;
+    return count;
+}
+
+int compareFlips(vector<bool> &arr, int n)
+{
+    int count1 = countFlips(arr, 1);
+    int count0 = countFlips(arr, 0);
+    return min(count1, count0);
+}
+
+int fun(vector<bool> &arr, int n)
+{
+    int count = 0;
+    for (int i = 1; i < n; i++)
+    {
+        if (arr[i - 1] != arr[i]) // something has changed
+        {
+            if (arr[i] != arr[0]) // bit grp belongs to the same grp as of second grp
+                count++;
+        }
+    }
+    return count;
 }
 int main()
 {
     // vector<bool> arr = {0, 1, 0, 0, 1, 0};
     vector<bool> arr = {0, 1, 0, 0, 1, 0, 1};
+    // vector<bool> arr = {1, 1, 1, 0, 0, 1};
     // vector<bool> arr = {0, 0, 0, 0, 0, 0};
     int n = arr.size();
-    countFlips(arr, n);
+    cout << fun(arr, n);
     cout << endl;
-    naive(arr, n);
+    cout << compareFlips(arr, n);
     return 0;
 }
