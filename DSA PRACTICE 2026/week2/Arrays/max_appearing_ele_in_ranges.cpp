@@ -4,6 +4,7 @@
 using namespace std;
 int max_appeared(vector<int> left, vector<int> right)
 {
+    // naive
     int n = left.size();
     int freq_size = 100; // given in the problem(constraint)
     // int freq_size = right[0];
@@ -20,13 +21,13 @@ int max_appeared(vector<int> left, vector<int> right)
             freq[j] = freq[j] + 1;
         }
     }
-    int max_freq = freq[0];
+    // int max_freq = freq[0];
     int idx = 0;
     for (int i = 1; i < freq_size + 1; i++)
     {
-        if (max_freq < freq[i])
+        if (freq[idx] < freq[i])
         {
-            max_freq = freq[i];
+            // max_freq = freq[i];
             idx = i;
         }
     }
@@ -42,13 +43,16 @@ int solve(vector<int> &left, vector<int> &right)
     //         max_range = right[i];
     // }
     // vector<int> freq(max_range + 1, 0);
-    int max_range = *max_element(right.begin(), right.end());
-    vector<int> freq(max_range + 2, 0);
+    int max_range = *max_element(right.begin(), right.end()); //include algorithm to use..
+    vector<int> freq(max_range + 2, 0); // maxrange + 1 because range starts from 0 and ends at maxelement in right included
+                                        // another +1 is because we need to mark the end of range that a range just before 
+                                        // this ended ..as we're gonna acess freq[right[i]+ 1] --> right has the max element
+                                        // and we're acessing + 1 of that range..
     // vector<int> freq(max_range + 1, 0);
     for (int i = 0; i < right.size(); i++)
     {
-        freq[left[i]]++;
-        freq[right[i] + 1]--;
+        freq[left[i]]++; // increases the freq of left[i] by 1
+        freq[right[i] + 1]--; // marks that a range has ended here..
     }
 
     int maxIdx = 0;
