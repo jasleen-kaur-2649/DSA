@@ -50,13 +50,13 @@ vector<int> fun2(vector<int> &arr, int n)
     for (int num : arr)
     {
         if (count1 == 0 && num != e2) // checks if el1 has been cancelled completely and
-                                      // the current num != e2(means num is not the element that is e2 is already keeping track of)
+                                      // the current num != e2(means num is not the element that e2 is already keeping track of)
         {
             count1++;
             e1 = num;
         }
         else if (count2 == 0 && num != e1) // checks if el2 has been cancelled completely and
-                                           // the current num != e1(means num is not the element that is e1 is already keeping track of)
+                                           // the current num != e1(means num is not the element that e1 is already keeping track of)
         {
             count2++;
             e2 = num;
