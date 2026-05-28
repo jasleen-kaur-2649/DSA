@@ -37,7 +37,7 @@ void fun1(vector<int> &arr)
             // and we'll add that number in end
             if (arr[i] < item)
                 end++;
-        if (item != arr[end]) // to avoid self swap
+        // if (item != arr[end]) // to avoid self swap
             swap(item, arr[end]);
 
         while (start != end) //  (start == end) ==> if item is already at its correct place
@@ -46,7 +46,7 @@ void fun1(vector<int> &arr)
             for (int i = start + 1; i < n; i++)
                 if (arr[i] < item)
                     end++;
-            if (item != arr[end])
+            // if (item != arr[end])
                 swap(item, arr[end]);
         }
     }
