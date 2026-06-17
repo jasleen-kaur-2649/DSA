@@ -94,8 +94,48 @@ void fun2(vector<vector<bool>> &mat)
 
 void fun3(vector<vector<bool>> &mat)
 {
+    // most optimized approach
+    // here, the trick is : we keep track of the rows and cols to be modified by storing the 
+    // the corresponding info in the first row and col.
     int r = mat.size();
     int c = mat[0].size();
+    bool col0  = false; //this tells if the first col will be modified or not
+    // traverse the matrix:
+    // to set the 0th row and col
+    for(int i = 0; i<r; i++) //traverse each row
+    {
+        if(mat[i][0]) //if 0th col has 1 then this col will be updated to 1
+            col0 = true;
+        for(int j = 1; j<c; j++){
+            if(mat[i][j])//if an elements is 1 then its row and col will be 1 too
+            {
+                mat[i][0] = true;
+                mat[0][j] = true;
+                // mark the 0th row and col for the corresponding element..
+            }
+        }
+
+    }
+
+    // now traverse the  matrix in reverse order
+    // and modify the matrix as per the 0th row and col..
+    for(int i = r-1; i>=0; i--){
+        for(int j = c-1; j>=1;j--){
+            if(mat[i][0] || mat[0][j]) //if any of them is 1 then the current mat[i][j] will become 1
+            mat[i][j] = true;
+        }
+        // why col0 here?
+        // we use the mat[i][0]'s initial value to update all the other values for row i 
+        // and then, we update the mat[i][0]'s value as updating it here won't affect other in the same row
+        if(col0) //if 0th col is 1 then mat[i][0] will be 1 too
+            mat[i][0] = true;
+    }
+
+    for(auto&row :mat){
+        for(auto col : row)
+            cout<<col <<" ";
+        cout<<endl;
+    }
 }
 int main()
 {
@@ -104,11 +144,11 @@ int main()
     //     {1, 0, 0, 1, 1, 0},
     //     {1, 0, 0, 0, 0, 0},
     //     {0, 0, 0, 0, 0, 0}};
-    // vector<vector<bool>>matrix = {
-    //     {1,0},
-    //     {0,0}
-    // };
+    vector<vector<bool>>matrix = {
+        {1,0},
+        {0,0}
+    };
     // fun1(matrix);
-    fun2(matrix);
+    fun3(matrix);
     return 0;
 }
