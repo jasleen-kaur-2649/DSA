@@ -1,18 +1,7 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-bool check1(const string &str, const string &sub)
-{
-    int n = str.length();
-    int m = sub.length();
-    if (n < m)
-        return false;
-    for (int i = 0; i < m; i++)
-    {
-    }
 
-    return true;
-}
 bool check2(const string &str, const string &sub)
 {
     int n = str.length();
